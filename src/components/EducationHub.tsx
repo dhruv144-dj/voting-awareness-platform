@@ -52,23 +52,12 @@ export default function EducationHub() {
     <section id="education" style={{ backgroundColor: "#F4F6F9", paddingTop: 80, paddingBottom: 80 }}>
       <div className="container-main">
         <div style={{ textAlign: "center", marginBottom: 56 }}>
-          <motion.h2 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            className="section-title"
-            suppressHydrationWarning
-          >
+          <h2 className="section-title">
             {title}
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="section-subtitle"
-            suppressHydrationWarning
-          >
+          </h2>
+          <p className="section-subtitle">
             {subtitle}
-          </motion.p>
+          </p>
         </div>
 
         {/* Top 4 cards */}
@@ -76,14 +65,10 @@ export default function EducationHub() {
           {sections.map((section: any, idx: number) => {
             const Icon = iconMap[section.icon] || Lightbulb;
             return (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 10 }}
-                viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.05 }}
                 className="card"
                 style={{ padding: 28, display: "flex", flexDirection: "column", height: "100%" }}
-                suppressHydrationWarning
               >
                 <div style={{
                   width: 48,
@@ -101,7 +86,7 @@ export default function EducationHub() {
                 </div>
                 <h3 style={{ fontSize: "1.125rem", fontWeight: 600, color: "#1A1A1A", marginBottom: 12, lineHeight: 1.3 }}>{section.title}</h3>
                 <p style={{ fontSize: "0.9rem", color: "#555555", lineHeight: 1.7 }}>{section.desc}</p>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -109,9 +94,7 @@ export default function EducationHub() {
         {/* Bottom 2 cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Voter Rights */}
-          <motion.div 
-             initial={{ opacity: 0, x: -10 }}
-             viewport={{ once: true }} whileInView={{ opacity: 1, x: 0 }}
+          <div 
              className="card"
              style={{ padding: 28, display: "flex", flexDirection: "column", height: "100%" }}
           >
@@ -149,12 +132,10 @@ export default function EducationHub() {
                   </div>
                 ))}
              </div>
-          </motion.div>
+          </div>
 
           {/* How it Works */}
-          <motion.div 
-             initial={{ opacity: 0, x: 10 }}
-             viewport={{ once: true }} whileInView={{ opacity: 1, x: 0 }}
+          <div 
              className="card"
              style={{ padding: 28, display: "flex", flexDirection: "column", height: "100%" }}
           >
@@ -176,7 +157,7 @@ export default function EducationHub() {
                   </div>
                 ))}
              </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

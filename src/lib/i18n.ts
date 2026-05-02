@@ -1,7 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
-import HttpBackend from 'i18next-http-backend';
+import enCommon from '../../public/locales/en/common.json';
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧' },
@@ -15,35 +14,51 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'mr', name: 'Marathi', nativeName: 'मराठी', flag: '🇮🇳' },
   { code: 'pa', name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ', flag: '🇮🇳' },
   { code: 'ur', name: 'Urdu', nativeName: 'اردو', flag: '🇮🇳' },
-  { code: 'or', name: 'Odia', nativeName: 'ଓଡ଼ିଆ', flag: '🇮🇳' },
+  { code: 'or', name: 'Odia', nativeName: 'ଓଡ଼િଆ', flag: '🇮🇳' },
   { code: 'as', name: 'Assamese', nativeName: 'অসমীয়া', flag: '🇮🇳' },
 ];
 
+const isBrowser = typeof window !== 'undefined';
+
 if (!i18n.isInitialized) {
-  i18n
-    .use(HttpBackend)
-    .use(LanguageDetector)
-    .use(initReactI18next)
-    .init({
-      fallbackLng: 'en',
-      supportedLngs: SUPPORTED_LANGUAGES.map(l => l.code),
-      ns: ['common'],
-      defaultNS: 'common',
-      backend: {
-        loadPath: '/locales/{{lng}}/common.json',
-      },
-      detection: {
-        order: ['localStorage', 'navigator'],
-        lookupLocalStorage: 'i18nextLng',
-        caches: ['localStorage'],
-      },
-      interpolation: { escapeValue: false },
-    });
+  const i18nInstance = i18n.use(initReactI18next);
+
+  if (isBrowser) {
+    const LanguageDetector = require('i18next-browser-languagedetector').default;
+    const HttpBackend = require('i18next-http-backend').default;
+    i18nInstance.use(HttpBackend).use(LanguageDetector);
+  }
+
+  i18nInstance.init({
+    fallbackLng: 'en',
+    supportedLngs: SUPPORTED_LANGUAGES.map(l => l.code),
+    ns: ['common'],
+    defaultNS: 'common',
+    resources: {
+      en: {
+        common: enCommon
+      }
+    },
+    backend: {
+      loadPath: '/locales/{{lng}}/common.json',
+    },
+    detection: {
+      order: ['localStorage', 'navigator'],
+      lookupLocalStorage: 'i18nextLng',
+      caches: ['localStorage'],
+    },
+    interpolation: { escapeValue: false },
+    react: {
+      useSuspense: false // Disable suspense to avoid hydration issues and build timeouts
+    }
+  });
 }
 
 export const changeLanguage = async (code: string) => {
   await i18n.changeLanguage(code);
-  localStorage.setItem('i18nextLng', code);
+  if (isBrowser) {
+    localStorage.setItem('i18nextLng', code);
+  }
 };
 
 export default i18n;

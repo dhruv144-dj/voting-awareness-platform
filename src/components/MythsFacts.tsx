@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import { HelpCircle, CheckCircle, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -35,39 +34,33 @@ export default function MythsFacts() {
     <section id="myths" style={{ backgroundColor: "#F4F6F9", paddingTop: 80, paddingBottom: 80 }}>
       <div className="container-main">
         <div style={{ textAlign: "center", marginBottom: 56 }}>
-          <motion.h2 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            className="section-title"
-            suppressHydrationWarning
-          >
+          <h2 className="section-title">
             {mounted ? t("myths.title") : "Common Myths vs Facts"}
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="section-subtitle"
-            suppressHydrationWarning
-          >
+          </h2>
+          <p className="section-subtitle">
             {mounted ? t("myths.subtitle") : "Don't let misinformation keep you from exercising your right to vote."}
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {items.map((item: any, idx: number) => (
             <div 
               key={idx} 
-              className={!flippedCards.includes(idx) ? "myth-card-hover" : ""}
-              style={{ height: 220, cursor: "pointer", perspective: 1000, transition: "transform 0.2s ease" }}
+              className={cn("relative h-[220px] cursor-pointer", !flippedCards.includes(idx) ? "myth-card-hover" : "")}
+              style={{ perspective: 1000 }}
               onClick={() => toggleFlip(idx)}
               role="button"
               aria-label={`Myth: ${item.myth}. Click to reveal fact.`}
             >
-              <motion.div 
-                style={{ width: "100%", height: "100%", position: "relative", transformStyle: "preserve-3d" }}
-                animate={{ rotateY: flippedCards.includes(idx) ? 180 : 0 }}
-                transition={{ duration: 0.6 }}
+              <div 
+                style={{ 
+                  width: "100%", 
+                  height: "100%", 
+                  position: "relative", 
+                  transformStyle: "preserve-3d",
+                  transition: "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
+                  transform: flippedCards.includes(idx) ? "rotateY(180deg)" : "rotateY(0deg)"
+                }}
               >
                 {/* Front Side */}
                 <div className="backface-hidden" style={{
@@ -98,11 +91,11 @@ export default function MythsFacts() {
                    }}>
                       <HelpCircle style={{ color: "#EF4444", width: 20, height: 20 }} />
                    </div>
-                   <h4 suppressHydrationWarning style={{ color: "#EF4444", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", fontSize: "0.6875rem", marginBottom: 12 }}>{mounted ? t("myths.myth") : "MYTH"}</h4>
-                   <h3 suppressHydrationWarning style={{ fontSize: "1rem", fontWeight: 600, color: "#1A1A1A", lineHeight: 1.4 }}>{item.myth}</h3>
+                   <h4 style={{ color: "#EF4444", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", fontSize: "0.6875rem", marginBottom: 12 }}>{mounted ? t("myths.myth") : "MYTH"}</h4>
+                   <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#1A1A1A", lineHeight: 1.4 }}>{item.myth}</h3>
                    <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 6, color: "#888888", fontSize: "0.625rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em" }}>
                       <RefreshCw style={{ width: 12, height: 12 }} />
-                      <span suppressHydrationWarning>{mounted ? t("myths.clickToReveal") : "CLICK TO REVEAL"}</span>
+                      <span>{mounted ? t("myths.clickToReveal") : "CLICK TO REVEAL"}</span>
                    </div>
                 </div>
 
@@ -130,10 +123,10 @@ export default function MythsFacts() {
                    <div style={{ width: 48, height: 48, backgroundColor: "#138808", color: "#FFFFFF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
                       <CheckCircle style={{ width: 20, height: 20 }} />
                    </div>
-                   <h4 suppressHydrationWarning style={{ color: "#138808", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", fontSize: "0.6875rem", marginBottom: 12 }}>{mounted ? t("myths.fact") : "FACT"}</h4>
-                   <p suppressHydrationWarning style={{ fontSize: "0.875rem", fontWeight: 500, color: "#1A1A1A", lineHeight: 1.7 }}>{item.fact}</p>
+                   <h4 style={{ color: "#138808", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", fontSize: "0.6875rem", marginBottom: 12 }}>{mounted ? t("myths.fact") : "FACT"}</h4>
+                   <p style={{ fontSize: "0.875rem", fontWeight: 500, color: "#1A1A1A", lineHeight: 1.7 }}>{item.fact}</p>
                 </div>
-              </motion.div>
+              </div>
             </div>
           ))}
         </div>

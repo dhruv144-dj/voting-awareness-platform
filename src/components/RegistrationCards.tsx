@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import { 
   UserPlus, 
   Edit3, 
@@ -38,17 +37,13 @@ export default function RegistrationCards() {
   const title = mounted ? t("registration.title") : "Voter Registration & Services";
   const subtitle = mounted ? t("registration.subtitle") : "Quick links to official Election Commission of India (ECI) services for registration, correction, and tracking.";
 
-  // Always render the section to prevent ID mismatch during hydration
   return (
     <section id="registration" style={{ backgroundColor: "#F4F6F9", paddingTop: 80, paddingBottom: 80 }}>
       <div className="container-main">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16 items-start">
           {/* Left info column */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            >
+            <div>
               <div style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -67,10 +62,10 @@ export default function RegistrationCards() {
                 <LinkIcon style={{ width: 12, height: 12 }} />
                 OFFICIAL LINKS
               </div>
-              <h2 className="section-title" suppressHydrationWarning style={{ marginBottom: 16 }}>
+              <h2 className="section-title" style={{ marginBottom: 16 }}>
                 {title}
               </h2>
-              <p suppressHydrationWarning style={{ fontSize: "1rem", color: "#555555", lineHeight: 1.7, maxWidth: 400, marginBottom: 32 }}>
+              <p style={{ fontSize: "1rem", color: "#555555", lineHeight: 1.7, maxWidth: 400, marginBottom: 32 }}>
                 {subtitle}
               </p>
               <div className="card" style={{ padding: 24 }}>
@@ -80,7 +75,7 @@ export default function RegistrationCards() {
                     <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "#1A3A6B", textTransform: "uppercase", letterSpacing: "0.05em", lineHeight: 1.5 }}>Registration Deadline:<br/><span style={{ color: "#FF6B00" }}>January 1st Qualifying Date</span></p>
                  </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right cards grid */}
@@ -88,13 +83,10 @@ export default function RegistrationCards() {
             {cards.map((card: any, idx: number) => {
               const Icon = iconMap[card.title] || UserPlus;
               return (
-                <motion.a
+                <a
                   key={idx}
                   href={card.link}
                   target="_blank" rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 10 }}
-                  viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.05 }}
                   className="card group"
                   style={{
                     padding: 24,
@@ -116,12 +108,11 @@ export default function RegistrationCards() {
                     marginBottom: 16,
                     color: "#FFFFFF",
                     flexShrink: 0,
-                    transition: "background-color 0.2s ease",
                   }} className="group-hover:!bg-saffron">
                     <Icon style={{ width: 20, height: 20 }} />
                   </div>
-                  <h3 suppressHydrationWarning style={{ fontSize: "1rem", fontWeight: 600, color: "#1A1A1A", marginBottom: 8, lineHeight: 1.3 }}>{card.title}</h3>
-                  <p suppressHydrationWarning style={{ color: "#555555", fontSize: "0.875rem", marginBottom: 24, lineHeight: 1.7, flex: 1 }}>{card.desc}</p>
+                  <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#1A1A1A", marginBottom: 8, lineHeight: 1.3 }}>{card.title}</h3>
+                  <p style={{ color: "#555555", fontSize: "0.875rem", marginBottom: 24, lineHeight: 1.7, flex: 1 }}>{card.desc}</p>
                   
                   <div style={{
                     display: "flex",
@@ -137,10 +128,10 @@ export default function RegistrationCards() {
                     paddingBottom: 4,
                     borderTop: "1px solid #DDE3ED",
                   }}>
-                    <span suppressHydrationWarning>{card.btn}</span>
+                    <span>{card.btn}</span>
                     <ArrowUpRight style={{ width: 14, height: 14 }} />
                   </div>
-                </motion.a>
+                </a>
               );
             })}
           </div>

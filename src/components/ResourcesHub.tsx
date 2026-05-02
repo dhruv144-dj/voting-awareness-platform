@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import { 
   ExternalLink, 
   Download, 
@@ -52,35 +51,21 @@ export default function ResourcesHub() {
     <section id="resources" style={{ backgroundColor: "#F4F6F9", paddingTop: 80, paddingBottom: 80 }}>
       <div className="container-main">
         <div style={{ textAlign: "center", marginBottom: 56 }}>
-          <motion.h2 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            className="section-title"
-            suppressHydrationWarning
-          >
+          <h2 className="section-title">
             {mounted ? t("resources.title") : "Official Resources"}
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="section-subtitle"
-            suppressHydrationWarning
-          >
+          </h2>
+          <p className="section-subtitle">
             {mounted ? t("resources.subtitle") : "Access verified information and tools directly from the Election Commission of India."}
-          </motion.p>
+          </p>
         </div>
 
         {/* 2x2 Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
            {resources.map((item, idx) => (
-             <motion.a
+             <a
                key={idx}
                href={item.link}
                target="_blank" rel="noopener noreferrer"
-               initial={{ opacity: 0, y: 10 }}
-               viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-               transition={{ delay: idx * 0.05 }}
                className="card group"
                style={{
                  padding: 24,
@@ -101,18 +86,17 @@ export default function ResourcesHub() {
                   alignItems: "center",
                   justifyContent: "center",
                   color: "#FFFFFF",
-                  transition: "background-color 0.2s ease",
                 }} className="group-hover:!bg-saffron">
                    <item.icon style={{ width: 20, height: 20 }} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                      <h3 suppressHydrationWarning style={{ fontSize: "1rem", fontWeight: 600, color: "#1A1A1A" }}>{item.title}</h3>
-                      <ExternalLink style={{ width: 16, height: 16, color: "#888888", flexShrink: 0, transition: "color 0.2s ease" }} className="group-hover:!text-saffron" />
+                      <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#1A1A1A" }}>{item.title}</h3>
+                      <ExternalLink style={{ width: 16, height: 16, color: "#888888", flexShrink: 0 }} className="group-hover:!text-saffron" />
                    </div>
-                   <p suppressHydrationWarning style={{ color: "#555555", fontSize: "0.875rem", lineHeight: 1.7 }}>{item.desc}</p>
+                   <p style={{ color: "#555555", fontSize: "0.875rem", lineHeight: 1.7 }}>{item.desc}</p>
                 </div>
-             </motion.a>
+             </a>
            ))}
         </div>
 

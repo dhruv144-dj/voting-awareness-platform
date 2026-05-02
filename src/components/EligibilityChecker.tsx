@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
 import { 
   UserCheck, 
   ChevronRight, 
@@ -102,159 +101,145 @@ export default function EligibilityChecker() {
                 }}>
                   <UserCheck style={{ width: 24, height: 24 }} />
                 </div>
-                <h2 className="section-title" suppressHydrationWarning style={{ textAlign: "center" }}>{t("eligibility.title")}</h2>
-                <p suppressHydrationWarning style={{ fontSize: "0.875rem", color: "#555555", maxWidth: 400, margin: "8px auto 0" }}>{t("eligibility.subtitle")}</p>
+                <h2 className="section-title" style={{ textAlign: "center" }}>{t("eligibility.title")}</h2>
+                <p style={{ fontSize: "0.875rem", color: "#555555", maxWidth: 400, margin: "8px auto 0" }}>{t("eligibility.subtitle")}</p>
               </div>
 
-              <AnimatePresence mode="wait">
-                {!result ? (
-                  <motion.div
-                    key="form"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    style={{ display: "flex", flexDirection: "column", gap: 24 }}
-                  >
-                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                      <label suppressHydrationWarning className="label-sm" style={{ marginLeft: 4 }}>{t("eligibility.q1")}</label>
-                      <input 
-                        type="number"
-                        placeholder={t("eligibility.q1Placeholder")}
-                        value={age}
-                        onChange={(e) => setAge(e.target.value)}
-                        style={{
-                          width: "100%",
-                          border: "1px solid #DDE3ED",
-                          borderRadius: 8,
-                          padding: "12px 16px",
-                          fontSize: "1rem",
-                          fontWeight: 600,
-                          color: "#1A1A1A",
-                          outline: "none",
-                          transition: "all 0.2s ease",
-                        }}
-                      />
-                    </div>
-
-                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                      <label suppressHydrationWarning className="label-sm" style={{ marginLeft: 4 }}>{t("eligibility.q2")}</label>
-                      <div style={{ display: "flex", gap: 12 }}>
-                         <button 
-                           onClick={() => setIsCitizen(true)}
-                           style={toggleBtnStyle(isCitizen === true)}
-                         >
-                           {t("eligibility.yes")}
-                         </button>
-                         <button 
-                           onClick={() => setIsCitizen(false)}
-                           style={toggleBtnStyle(isCitizen === false, true)}
-                         >
-                           {t("eligibility.no")}
-                         </button>
-                      </div>
-                    </div>
-
-                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                      <label suppressHydrationWarning className="label-sm" style={{ marginLeft: 4 }}>{t("eligibility.q3")}</label>
-                      <div style={{ display: "flex", gap: 12 }}>
-                         <button 
-                           onClick={() => setIsRegistered(true)}
-                           style={toggleBtnStyle(isRegistered === true)}
-                         >
-                           {t("eligibility.yes")}
-                         </button>
-                         <button 
-                           onClick={() => setIsRegistered(false)}
-                           style={toggleBtnStyle(isRegistered === false)}
-                         >
-                           {t("eligibility.no")}
-                         </button>
-                      </div>
-                    </div>
-
-                    <button 
-                      onClick={check}
-                      disabled={!age || isCitizen === null || isRegistered === null}
-                      className="btn-primary"
+              {!result ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    <label className="label-sm" style={{ marginLeft: 4 }}>{t("eligibility.q1")}</label>
+                    <input 
+                      type="number"
+                      placeholder={t("eligibility.q1Placeholder")}
+                      value={age}
+                      onChange={(e) => setAge(e.target.value)}
                       style={{
                         width: "100%",
-                        padding: 14,
-                        marginTop: 8,
-                        opacity: !age || isCitizen === null || isRegistered === null ? 0.3 : 1,
-                        cursor: !age || isCitizen === null || isRegistered === null ? "not-allowed" : "pointer",
+                        border: "1px solid #DDE3ED",
+                        borderRadius: 8,
+                        padding: "12px 16px",
+                        fontSize: "1rem",
+                        fontWeight: 600,
+                        color: "#1A1A1A",
+                        outline: "none",
+                        transition: "all 0.2s ease",
                       }}
-                    >
-                      <span suppressHydrationWarning>{t("eligibility.checkBtn")}</span>
-                      <ChevronRight style={{ width: 20, height: 20 }} />
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="result"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    style={{ textAlign: "center", padding: "24px 0" }}
+                    />
+                  </div>
+
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    <label className="label-sm" style={{ marginLeft: 4 }}>{t("eligibility.q2")}</label>
+                    <div style={{ display: "flex", gap: 12 }}>
+                       <button 
+                         onClick={() => setIsCitizen(true)}
+                         style={toggleBtnStyle(isCitizen === true)}
+                       >
+                         {t("eligibility.yes")}
+                       </button>
+                       <button 
+                         onClick={() => setIsCitizen(false)}
+                         style={toggleBtnStyle(isCitizen === false, true)}
+                       >
+                         {t("eligibility.no")}
+                       </button>
+                    </div>
+                  </div>
+
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    <label className="label-sm" style={{ marginLeft: 4 }}>{t("eligibility.q3")}</label>
+                    <div style={{ display: "flex", gap: 12 }}>
+                       <button 
+                         onClick={() => setIsRegistered(true)}
+                         style={toggleBtnStyle(isRegistered === true)}
+                       >
+                         {t("eligibility.yes")}
+                       </button>
+                       <button 
+                         onClick={() => setIsRegistered(false)}
+                         style={toggleBtnStyle(isRegistered === false)}
+                       >
+                         {t("eligibility.no")}
+                       </button>
+                    </div>
+                  </div>
+
+                  <button 
+                    onClick={check}
+                    disabled={!age || isCitizen === null || isRegistered === null}
+                    className="btn-primary"
+                    style={{
+                      width: "100%",
+                      padding: 14,
+                      marginTop: 8,
+                      opacity: !age || isCitizen === null || isRegistered === null ? 0.3 : 1,
+                      cursor: !age || isCitizen === null || isRegistered === null ? "not-allowed" : "pointer",
+                    }}
                   >
-                     {result === "eligible" ? (
-                       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-                          <div className="animate-bounce-in" style={{ width: 64, height: 64, backgroundColor: "#138808", color: "#FFFFFF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}>
-                             <CheckCircle style={{ width: 32, height: 32 }} />
-                          </div>
-                          <div>
-                            <h3 suppressHydrationWarning style={{ fontSize: "1.5rem", fontWeight: 700, color: "#1A3A6B", marginBottom: 12 }}>{t("eligibility.eligible")}</h3>
-                            <p suppressHydrationWarning style={{ color: "#555555", maxWidth: 320, margin: "0 auto", fontSize: "0.875rem" }}>{t("eligibility.eligibleMsg")}</p>
-                          </div>
-                          <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+                    <span>{t("eligibility.checkBtn")}</span>
+                    <ChevronRight style={{ width: 20, height: 20 }} />
+                  </button>
+                </div>
+              ) : (
+                <div style={{ textAlign: "center", padding: "24px 0" }}>
+                   {result === "eligible" ? (
+                     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                        <div style={{ width: 64, height: 64, backgroundColor: "#138808", color: "#FFFFFF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}>
+                           <CheckCircle style={{ width: 32, height: 32 }} />
+                        </div>
+                        <div>
+                          <h3 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#1A3A6B", marginBottom: 12 }}>{t("eligibility.eligible")}</h3>
+                          <p style={{ color: "#555555", maxWidth: 320, margin: "0 auto", fontSize: "0.875rem" }}>{t("eligibility.eligibleMsg")}</p>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+                           <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" className="btn-primary">
+                             <span>{t("eligibility.learnMore")}</span>
+                             <ExternalLink style={{ width: 16, height: 16 }} />
+                           </a>
+                           <button onClick={reset} className="btn-outline">
+                             <RotateCcw style={{ width: 16, height: 16 }} />
+                             Check Again
+                           </button>
+                        </div>
+                     </div>
+                   ) : (
+                     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                        <div style={{ width: 64, height: 64, backgroundColor: "#EF4444", color: "#FFFFFF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}>
+                           <ShieldAlert style={{ width: 32, height: 32 }} />
+                        </div>
+                        <div>
+                          <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1A3A6B", marginBottom: 12 }}>
+                            {result === "not-age" ? t("eligibility.notAge") : 
+                             result === "not-citizen" ? t("eligibility.notCitizen") : 
+                             t("eligibility.notRegistered")}
+                          </h3>
+                          <p style={{ color: "#555555", maxWidth: 320, margin: "0 auto", fontSize: "0.875rem" }}>
+                            {result === "not-age" ? t("eligibility.notAgeMsg") : 
+                             result === "not-citizen" ? t("eligibility.notCitizenMsg") : 
+                             t("eligibility.notRegisteredMsg")}
+                          </p>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+                           {result === "not-registered" ? (
                              <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" className="btn-primary">
-                               <span suppressHydrationWarning>{t("eligibility.learnMore")}</span>
+                               Register Now
                                <ExternalLink style={{ width: 16, height: 16 }} />
                              </a>
-                             <button onClick={reset} className="btn-outline">
-                               <RotateCcw style={{ width: 16, height: 16 }} />
-                               Check Again
-                             </button>
-                          </div>
-                       </div>
-                     ) : (
-                       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-                          <div className="animate-shake" style={{ width: 64, height: 64, backgroundColor: "#EF4444", color: "#FFFFFF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}>
-                             <ShieldAlert style={{ width: 32, height: 32 }} />
-                          </div>
-                          <div>
-                            <h3 suppressHydrationWarning style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1A3A6B", marginBottom: 12 }}>
-                              {result === "not-age" ? t("eligibility.notAge") : 
-                               result === "not-citizen" ? t("eligibility.notCitizen") : 
-                               t("eligibility.notRegistered")}
-                            </h3>
-                            <p suppressHydrationWarning style={{ color: "#555555", maxWidth: 320, margin: "0 auto", fontSize: "0.875rem" }}>
-                              {result === "not-age" ? t("eligibility.notAgeMsg") : 
-                               result === "not-citizen" ? t("eligibility.notCitizenMsg") : 
-                               t("eligibility.notRegisteredMsg")}
-                            </p>
-                          </div>
-                          <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
-                             {result === "not-registered" ? (
-                               <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" className="btn-primary">
-                                 Register Now
-                                 <ExternalLink style={{ width: 16, height: 16 }} />
-                               </a>
-                             ) : (
-                               <a href="https://eci.gov.in" target="_blank" rel="noopener noreferrer" className="btn-primary">
-                                 Official Guidelines
-                                 <ExternalLink style={{ width: 16, height: 16 }} />
-                               </a>
-                             )}
-                             <button onClick={reset} className="btn-outline">
-                               <RotateCcw style={{ width: 16, height: 16 }} />
-                               Check Again
-                             </button>
-                          </div>
-                       </div>
-                     )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                           ) : (
+                             <a href="https://eci.gov.in" target="_blank" rel="noopener noreferrer" className="btn-primary">
+                               Official Guidelines
+                               <ExternalLink style={{ width: 16, height: 16 }} />
+                             </a>
+                           )}
+                           <button onClick={reset} className="btn-outline">
+                             <RotateCcw style={{ width: 16, height: 16 }} />
+                             Check Again
+                           </button>
+                        </div>
+                     </div>
+                   )}
+                </div>
+              )}
             </div>
           </div>
         </div>

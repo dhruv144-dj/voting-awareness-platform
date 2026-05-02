@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
 import { 
   Search, 
   ChevronDown, 
@@ -53,23 +52,12 @@ export default function FAQ() {
     <section id="faq" style={{ backgroundColor: "#FFFFFF", paddingTop: 80, paddingBottom: 80 }}>
       <div className="container-main">
         <div style={{ textAlign: "center", marginBottom: 56 }}>
-          <motion.h2 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            className="section-title"
-            suppressHydrationWarning
-          >
+          <h2 className="section-title">
             {mounted ? t("faq.title") : "Frequently Asked Questions"}
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="section-subtitle"
-            suppressHydrationWarning
-          >
+          </h2>
+          <p className="section-subtitle">
             {mounted ? t("faq.subtitle") : "Find answers to the most common questions about the voting process in India."}
-          </motion.p>
+          </p>
         </div>
 
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
@@ -99,7 +87,6 @@ export default function FAQ() {
                   <button
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
-                    suppressHydrationWarning
                     style={{
                       padding: "8px 16px",
                       borderRadius: 8,
@@ -123,11 +110,8 @@ export default function FAQ() {
           {/* Accordion */}
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
              {filteredItems.map((item: any, idx: number) => (
-               <motion.div 
+               <div 
                  key={idx}
-                 initial={{ opacity: 0, y: 10 }}
-                 viewport={{ once: true }} whileInView={{ opacity: 1, y: 0 }}
-                 transition={{ delay: idx * 0.03 }}
                  className={openItems.includes(idx) ? "faq-item-active" : ""}
                  style={{
                    borderRadius: 8,
@@ -154,8 +138,8 @@ export default function FAQ() {
                    }}
                  >
                     <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
-                       <span suppressHydrationWarning style={{ fontSize: "0.625rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#888888", flexShrink: 0 }}>{item.category}</span>
-                       <h3 suppressHydrationWarning style={{
+                       <span style={{ fontSize: "0.625rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#888888", flexShrink: 0 }}>{item.category}</span>
+                       <h3 style={{
                          fontSize: "0.875rem",
                          fontWeight: 600,
                          color: openItems.includes(idx) ? "#1A3A6B" : "#1A1A1A",
@@ -174,23 +158,14 @@ export default function FAQ() {
                       flexShrink: 0,
                     }} />
                  </button>
-                 <AnimatePresence>
-                    {openItems.includes(idx) && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        style={{ overflow: "hidden" }}
-                      >
-                         <div style={{ padding: "0 20px 20px" }}>
-                            <p suppressHydrationWarning style={{ color: "#555555", lineHeight: 1.7, fontSize: "0.875rem" }}>
-                               {item.a}
-                            </p>
-                         </div>
-                      </motion.div>
-                    )}
-                 </AnimatePresence>
-               </motion.div>
+                 {openItems.includes(idx) && (
+                   <div style={{ padding: "0 20px 20px" }}>
+                      <p style={{ color: "#555555", lineHeight: 1.7, fontSize: "0.875rem" }}>
+                         {item.a}
+                      </p>
+                   </div>
+                 )}
+               </div>
              ))}
           </div>
 

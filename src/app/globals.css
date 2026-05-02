@@ -162,7 +162,6 @@ body.high-contrast {
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
-  animation: pulse 2.5s infinite;
 }
 
 .btn-primary:hover {
@@ -303,7 +302,7 @@ body.high-contrast {
 
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-4px); }
 }
 
 @keyframes shimmer {
@@ -341,12 +340,12 @@ body.high-contrast {
 }
 
 .animate-float {
-  animation: float 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
 }
 
 /* --- Step pulse for active step --- */
 .step-active {
-  animation: stepPulse 1.5s infinite;
+  box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.2);
 }
 
 /* --- Navbar scroll shadow --- */

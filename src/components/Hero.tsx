@@ -28,43 +28,16 @@ function useCountUp(target: number, duration: number = 2000, start: boolean = fa
 export default function Hero() {
   const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
-  const [animateStats, setAnimateStats] = useState(false);
-  const statsRef = useRef<HTMLDivElement>(null);
 
-  // Mark as mounted (client-side only)
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Parse stat numbers from translation - only on client
-  const stat1Num = mounted ? (parseInt(t("hero.stat1Num")) || 968) : 968;
-  const stat2Num = mounted ? (parseInt(t("hero.stat2Num")) || 13) : 13;
-  const stat3Num = mounted ? (parseInt(t("hero.stat3Num")) || 6) : 6;
+  // Use simple static stats for build/SSR performance
+  const stat1Num = mounted ? (t("hero.stat1Num") || "968") : "968";
+  const stat2Num = mounted ? (t("hero.stat2Num") || "13") : "13";
+  const stat3Num = mounted ? (t("hero.stat3Num") || "6") : "6";
 
-  const count1 = useCountUp(stat1Num, 2000, animateStats);
-  const count2 = useCountUp(stat2Num, 1500, animateStats);
-  const count3 = useCountUp(stat3Num, 1000, animateStats);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setAnimateStats(true); },
-      { threshold: 0.5 }
-    );
-    if (statsRef.current) observer.observe(statsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const stagger = {
-    badge: { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: 0 } },
-    title: { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: 0.1 } },
-    highlight: { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: 0.3 } },
-    subtitle: { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: 0.4 } },
-    buttons: { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: 0.6 } },
-    stats: { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.6, delay: 0.8 } },
-    card: { initial: { opacity: 0, x: 60 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.8, delay: 0.3 } },
-  };
-
-  // Static fallback content for SSR
   const content = mounted ? {
     badge: t("hero.badge"),
     title: t("hero.title"),
@@ -89,16 +62,13 @@ export default function Hero() {
 
   return (
     <section id="home" style={{ backgroundColor: "#1A3A6B", position: "relative", overflow: "hidden" }}>
-      {/* Subtle background glow */}
-      <div style={{ position: "absolute", top: "-20%", right: "-10%", width: 500, height: 500, background: "radial-gradient(circle, rgba(255,107,0,0.08) 0%, transparent 70%)", pointerEvents: "none" }} />
-
       <div className="container-main" style={{ paddingTop: 80, paddingBottom: 80 }}>
         <div className="flex flex-col lg:flex-row gap-[60px] items-center">
           {/* Left Column — 55% */}
           <div className="w-full lg:w-[55%] text-center lg:text-left flex flex-col items-center lg:items-start">
             <div className="flex flex-col items-center lg:items-start w-full">
               {/* Badge */}
-              <motion.div {...stagger.badge} suppressHydrationWarning style={{
+              <div style={{
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
@@ -114,10 +84,10 @@ export default function Hero() {
                 marginBottom: 32,
               }}>
                 {content.badge}
-              </motion.div>
+              </div>
 
               {/* Title */}
-              <motion.h1 {...stagger.title} suppressHydrationWarning style={{
+              <h1 style={{
                 color: "#FFFFFF",
                 lineHeight: 1.15,
                 letterSpacing: "-0.01em",
@@ -126,13 +96,13 @@ export default function Hero() {
                 fontSize: "clamp(2rem, 4vw, 3rem)",
               }}>
                 {content.title}<br />
-                <motion.span {...stagger.highlight} suppressHydrationWarning style={{ color: "#FF6B00", display: "inline-block" }}>
+                <span style={{ color: "#FF6B00", display: "inline-block" }}>
                   {content.titleHighlight}
-                </motion.span>
-              </motion.h1>
+                </span>
+              </h1>
 
               {/* Subtitle */}
-              <motion.p {...stagger.subtitle} suppressHydrationWarning style={{
+              <p style={{
                 color: "rgba(255,255,255,0.6)",
                 fontSize: "1rem",
                 lineHeight: 1.7,
@@ -140,58 +110,52 @@ export default function Hero() {
                 marginBottom: 40,
               }}>
                 {content.subtitle}
-              </motion.p>
+              </p>
 
               {/* Buttons */}
-              <motion.div {...stagger.buttons} className="flex flex-col sm:flex-row gap-4 mb-16 w-full justify-center lg:justify-start">
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
+              <div className="flex flex-col sm:flex-row gap-4 mb-16 w-full justify-center lg:justify-start">
+                <a
                   href="#education"
                   className="btn-primary"
                   aria-label="Start learning about voting"
-                  style={{ boxShadow: "0 4px 12px rgba(255,107,0,0.2)" }}
                 >
-                  <span suppressHydrationWarning>{content.startLearning}</span>
+                  <span>{content.startLearning}</span>
                   <ChevronRight style={{ width: 16, height: 16 }} />
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
+                </a>
+                <a
                   href="#evm"
                   className="btn-secondary"
                   aria-label="Try the EVM simulator"
                 >
                   <Play style={{ width: 16, height: 16 }} />
-                  <span suppressHydrationWarning>{content.cta2}</span>
-                </motion.a>
-              </motion.div>
+                  <span>{content.cta2}</span>
+                </a>
+              </div>
 
               {/* Stats Row */}
-              <motion.div {...stagger.stats} ref={statsRef} className="flex flex-row gap-8 items-center pt-8 border-t border-white/10 w-full max-w-[560px] flex-wrap justify-center lg:justify-start">
+              <div className="flex flex-row gap-8 items-center pt-8 border-t border-white/10 w-full max-w-[560px] flex-wrap justify-center lg:justify-start">
                 {[
-                  { label: content.stat1, value: count1 },
-                  { label: content.stat2, value: count2 },
-                  { label: content.stat3, value: count3 },
+                  { label: content.stat1, value: stat1Num },
+                  { label: content.stat2, value: stat2Num },
+                  { label: content.stat3, value: stat3Num },
                 ].map((stat, idx) => (
                   <div key={idx} style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     {idx > 0 && <div className="hidden sm:block" style={{ width: 1, height: 32, backgroundColor: "rgba(255,255,255,0.15)", marginLeft: -16 }} />}
                     <div style={{ display: "flex", flexDirection: "column" }} className="items-center lg:items-start">
-                      <span suppressHydrationWarning style={{ fontSize: "1.5rem", fontWeight: 700, color: "#FFFFFF", letterSpacing: "-0.01em" }}>
+                      <span style={{ fontSize: "1.5rem", fontWeight: 700, color: "#FFFFFF", letterSpacing: "-0.01em" }}>
                         {stat.value}<span style={{ color: "#FF6B00" }}>+</span>
                       </span>
-                      <span suppressHydrationWarning style={{ fontSize: "0.625rem", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600, color: "rgba(255,255,255,0.4)", marginTop: 2 }}>{stat.label}</span>
+                      <span style={{ fontSize: "0.625rem", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600, color: "rgba(255,255,255,0.4)", marginTop: 2 }}>{stat.label}</span>
                     </div>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             </div>
           </div>
 
           {/* Right Column — 45% */}
-          <motion.div
-            {...stagger.card}
-            className="w-full lg:w-[45%] hidden md:flex animate-float"
+          <div
+            className="w-full lg:w-[45%] hidden md:flex"
             style={{ alignItems: "center", justifyContent: "center" }}
           >
             <div style={{
@@ -199,7 +163,7 @@ export default function Hero() {
               maxWidth: 420,
               backgroundColor: "#FFFFFF",
               borderRadius: 16,
-              boxShadow: "0 25px 50px rgba(0,0,0,0.2)",
+              boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
               padding: 32,
               position: "relative",
             }}>
@@ -234,7 +198,7 @@ export default function Hero() {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
                   <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "#1A3A6B", textTransform: "uppercase", letterSpacing: "0.05em" }}>Ballot Unit</span>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <div style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#138808" }} className="animate-pulse" />
+                    <div style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#138808" }} />
                     <span style={{ fontSize: "0.625rem", fontWeight: 600, color: "#888888", textTransform: "uppercase" }}>Ready</span>
                   </div>
                 </div>
@@ -252,7 +216,6 @@ export default function Hero() {
                     backgroundColor: "#FFFFFF",
                     borderRadius: 8,
                     border: "1px solid #DDE3ED",
-                    transition: "transform 0.2s ease",
                   }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                       <span style={{ fontSize: "0.75rem", fontFamily: "monospace", color: "#888888" }}>{c.id}</span>
@@ -267,7 +230,6 @@ export default function Hero() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      cursor: "pointer",
                     }}>
                       <div style={{ width: 16, height: 2, backgroundColor: "rgba(255,255,255,0.5)", borderRadius: 1 }} />
                     </div>
@@ -280,7 +242,7 @@ export default function Hero() {
                 <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "#1A3A6B", textTransform: "uppercase", letterSpacing: "0.05em" }}>Election 2026 — Ready to Vote</p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
