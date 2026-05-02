@@ -1,0 +1,269 @@
+{
+  "nav": {
+    "home": "Home",
+    "education": "Learn",
+    "journey": "Journey",
+    "evm": "EVM Demo",
+    "eligibility": "Check",
+    "registration": "Register",
+    "faq": "FAQ",
+    "resources": "Resources",
+    "startLearning": "Start Learning"
+  },
+  "hero": {
+    "badge": "🗳️ India's Official Voting Awareness Platform",
+    "title": "Voting Made Simple",
+    "titleHighlight": "for Every Citizen",
+    "subtitle": "Empowering you with the knowledge to participate in the world's largest democracy. Register, learn, and cast your vote with confidence.",
+    "cta1": "Explore Education Hub",
+    "cta2": "Try EVM Simulator",
+    "stat1": "Million Voters",
+    "stat2": "Regional Languages",
+    "stat3": "Simple Steps",
+    "stat1Num": "968",
+    "stat2Num": "13",
+    "stat3Num": "6"
+  },
+  "education": {
+    "title": "Voting Education Hub",
+    "subtitle": "Everything you need to know about the heart of Indian democracy",
+    "sections": [
+      {
+        "title": "What is Voting?",
+        "desc": "Voting is your voice in the government. It is the process through which you choose representatives who will make laws and decisions for the country.",
+        "icon": "Vote"
+      },
+      {
+        "title": "Why it Matters",
+        "desc": "Every single vote shape the future of India. By voting, you participate in the democratic process and hold leaders accountable.",
+        "icon": "Heart"
+      },
+      {
+        "title": "Lok Sabha vs Vidhan Sabha",
+        "desc": "Lok Sabha elections are for the national Parliament (PM), while Vidhan Sabha elections are for State Assemblies (CM).",
+        "icon": "Landmark"
+      },
+      {
+        "title": "Power of Democracy",
+        "desc": "Democracy means 'Rule by the People'. In India, we are a Sovereign, Socialist, Secular, Democratic Republic.",
+        "icon": "Users"
+      }
+    ],
+    "learnMore": "Learn Detailed Process"
+  },
+  "registration": {
+    "title": "Voter ID Assistance",
+    "subtitle": "Quick access to official Election Commission of India portals",
+    "cards": [
+      {
+        "title": "New Registration",
+        "desc": "First time voter? Apply for a new Voter ID (Form 6) online easily.",
+        "link": "https://voters.eci.gov.in/",
+        "btn": "Register Now"
+      },
+      {
+        "title": "Update Details",
+        "desc": "Change your name, address, or photo in your existing Voter ID.",
+        "link": "https://voters.eci.gov.in/",
+        "btn": "Update Form 8"
+      },
+      {
+        "title": "Download e-EPIC",
+        "desc": "Get a digital copy of your Voter ID card on your mobile.",
+        "link": "https://voters.eci.gov.in/",
+        "btn": "Download Card"
+      },
+      {
+        "title": "Track Application",
+        "desc": "Already applied? Check the real-time status of your request.",
+        "link": "https://voters.eci.gov.in/",
+        "btn": "Track Status"
+      }
+    ]
+  },
+  "documents": {
+    "title": "Required Documents Guide",
+    "subtitle": "What you need for registration and on election day",
+    "registrationTitle": "For Registration",
+    "registrationDesc": "Proof of Age (Birth Cert, 10th Marksheet) and Proof of Residence (Aadhaar, Bill, Passport).",
+    "votingTitle": "On Election Day",
+    "votingDesc": "Your EPIC (Voter ID) card. If not available, use any of these 12 alternatives.",
+    "items": [
+      { "name": "Aadhaar Card", "icon": "Fingerprint" },
+      { "name": "Passport", "icon": "Globe" },
+      { "name": "Driving License", "icon": "Car" },
+      { "name": "PAN Card", "icon": "CreditCard" },
+      { "name": "MNREGA Job Card", "icon": "Briefcase" },
+      { "name": "Passbook with Photo", "icon": "Book" }
+    ]
+  },
+  "journey": {
+    "title": "Your Complete Voting Journey",
+    "subtitle": "Follow these 6 simple steps to cast your vote successfully",
+    "steps": [
+      {
+        "title": "Check Eligibility",
+        "desc": "Are you 18 or above? Are you an Indian citizen? You are eligible to vote!",
+        "detail": "Any Indian citizen who is 18 years of age or older on the qualifying date is eligible to vote. You must not be declared of unsound mind by a court, and must not be disqualified under any law."
+      },
+      {
+        "title": "Register Voter ID",
+        "desc": "Register online at voters.eci.gov.in or visit your nearest BLO (Booth Level Officer).",
+        "detail": "Apply for Form 6 to register as a new voter. You can apply online on the Voter Helpline portal or ECI website, or visit your nearest electoral registration office. You need proof of age and address."
+      },
+      {
+        "title": "Find Polling Booth",
+        "desc": "Use your Voter ID or Aadhaar to find your assigned polling booth online.",
+        "detail": "Visit voters.eci.gov.in or call the Voter Helpline at 1950 to find your polling booth. Your booth number is also printed on your Voter ID card. You can also use the Voter Helpline App."
+      },
+      {
+        "title": "Documents Required",
+        "desc": "Carry your Voter ID card. You can also use Aadhaar, passport, or other approved photo IDs.",
+        "detail": "You must carry your Voter ID (EPIC card). If you don't have it, you can use alternative photo IDs like Aadhaar Card, Passport, Driving License, PAN Card, MNREGA Job Card, or Bank Passbook with photograph."
+      },
+      {
+        "title": "Voting Day Process",
+        "desc": "Go to your booth, stand in queue, show ID, get your finger inked, and receive ballot.",
+        "detail": "On voting day, go to your assigned polling booth. Show your ID to the polling officer. Your name will be verified in the voter list. You'll receive a ballot slip, proceed to the EVM, press the button next to your chosen candidate, and the machine will beep to confirm."
+      },
+      {
+        "title": "Cast Vote Successfully",
+        "desc": "Press the button next to your chosen candidate on the EVM. Done!",
+        "detail": "Once you press the button on the EVM, a green light will glow and a beep sound confirms your vote is recorded. The machine then locks itself for that turn. Your vote is completely secret - no one can trace it back to you."
+      }
+    ]
+  },
+  "evm": {
+    "title": "EVM & VVPAT Simulator",
+    "subtitle": "Practice voting on a realistic Electronic Voting Machine and see how VVPAT works",
+    "instruction": "Select a candidate below to cast your vote",
+    "nota": "NOTA",
+    "notaFull": "None of the Above",
+    "voted": "Vote Recorded Successfully!",
+    "votedMsg": "Your vote has been securely recorded. Look at the VVPAT window for the paper slip confirmation.",
+    "reset": "Vote Again",
+    "candidates": [
+      { "name": "Candidate A", "party": "Party 1", "symbol": "🌸" },
+      { "name": "Candidate B", "party": "Party 2", "symbol": "🌿" },
+      { "name": "Candidate C", "party": "Party 3", "symbol": "⭐" },
+      { "name": "Candidate D", "party": "Party 4", "symbol": "🔱" }
+    ]
+  },
+  "myths": {
+    "title": "Myths vs Facts",
+    "subtitle": "Don't let misinformation stop you from voting. Click cards to reveal the truth!",
+    "clickToReveal": "Click to reveal fact",
+    "myth": "MYTH",
+    "fact": "FACT",
+    "items": [
+      {
+        "myth": "I need Aadhaar card to vote",
+        "fact": "Aadhaar is NOT mandatory for voting. You can use Voter ID, Passport, Driving License, PAN Card, or any official photo ID."
+      },
+      {
+        "myth": "Missing one election means losing citizenship",
+        "fact": "Completely FALSE! Missing an election NEVER affects your citizenship. Voting is your right, not a compulsory duty."
+      },
+      {
+        "myth": "My single vote doesn't matter",
+        "fact": "Every vote counts! Many Indian elections have been decided by just a few hundred votes. Your vote can change history!"
+      },
+      {
+        "myth": "Voting takes whole day",
+        "fact": "Voting typically takes only 10-15 minutes. Queues are organized and efficient at most booths."
+      },
+      {
+        "myth": "Only educated people should vote",
+        "fact": "Every eligible Indian citizen has an equal right to vote regardless of education, income, or social status."
+      },
+      {
+        "myth": "EVM machines can be hacked",
+        "fact": "EVMs are standalone machines with no internet or wireless connection. They are extensively tested and certified."
+      }
+    ]
+  },
+  "eligibility": {
+    "title": "Eligibility Checker",
+    "subtitle": "Answer a few simple questions to find out if you can vote in the next election",
+    "q1": "What is your age?",
+    "q1Placeholder": "Enter your age",
+    "q2": "Are you an Indian citizen?",
+    "q3": "Have you registered as a voter?",
+    "yes": "Yes",
+    "no": "No",
+    "checkBtn": "Check Eligibility",
+    "eligible": "You are Eligible to Vote! 🎉",
+    "eligibleMsg": "Great news! You meet all the requirements to vote in Indian elections. Make sure to find your polling booth.",
+    "notEligibleAge": "You need to be 18 or older to vote.",
+    "notEligibleCitizen": "Only Indian citizens can vote in Indian elections.",
+    "notRegistered": "You're eligible but not yet registered. Register now at voters.eci.gov.in",
+    "registerNow": "Register Now",
+    "learnMore": "Learn More"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about voting in India",
+    "searchPlaceholder": "Search your question...",
+    "categories": ["All", "Eligibility", "Registration", "Voting Day", "EVM", "Rights"],
+    "items": [
+      {
+        "q": "What is the minimum age to vote in India?",
+        "a": "You must be 18 years of age or older on the qualifying date of the electoral roll revision.",
+        "category": "Eligibility"
+      },
+      {
+        "q": "How do I register as a voter?",
+        "a": "Visit voters.eci.gov.in and fill Form 6, or visit your nearest Booth Level Officer (BLO).",
+        "category": "Registration"
+      },
+      {
+        "q": "What documents do I need on voting day?",
+        "a": "Your Voter ID (EPIC) is primary. Alternatively: Aadhaar, Passport, DL, PAN, or other Govt-approved photo IDs.",
+        "category": "Voting Day"
+      },
+      {
+        "q": "Is voting compulsory in India?",
+        "a": "No, voting is a right and a privilege in India, not a compulsory legal duty. However, it is a moral duty of every citizen.",
+        "category": "Rights"
+      }
+    ]
+  },
+  "resources": {
+    "title": "Official Resources Hub",
+    "subtitle": "Direct access to Election Commission of India's digital platforms",
+    "eci": "Election Commission of India",
+    "nvsp": "NVSP Portal",
+    "voterPortal": "Voter Portal",
+    "app": "Voter Helpline App",
+    "eciDesc": "Main website for all official notifications and election data.",
+    "nvspDesc": "Legacy portal for voter services and registration tracking.",
+    "portalDesc": "New one-stop shop for registration and Voter ID services.",
+    "appDesc": "Official mobile app for easy access on the go."
+  },
+  "footer": {
+    "tagline": "Empowering every Indian citizen to participate in democracy with transparency and education.",
+    "quickLinks": "Quick Links",
+    "resources": "Official Resources",
+    "helpline": "Voter Helpline",
+    "voterHelpline": "National Helpline",
+    "eciWebsite": "ECI Website",
+    "voterPortal": "Voter Portal",
+    "nvsp": "NVSP Portal",
+    "copyright": "Made with ❤️ for Indian Democracy. Official Data Source: ECI.",
+    "disclaimer": "This is an educational platform. For official actions, always visit voters.eci.gov.in"
+  },
+  "voice": {
+    "listen": "Listen",
+    "stop": "Stop"
+  },
+  "accessibility": {
+    "largeText": "Large Text",
+    "highContrast": "High Contrast",
+    "normalMode": "Normal Mode"
+  },
+  "languageSelector": {
+    "title": "Select Language",
+    "search": "Search language...",
+    "current": "Current Language"
+  }
+}
