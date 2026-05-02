@@ -139,7 +139,7 @@ export default function VotingJourney() {
 
         {/* Detail Card */}
         <div
-          className="bg-[#F4F6F9] rounded-xl border border-[#DDE3ED] p-8 flex flex-col md:flex-row gap-6 items-start"
+          className="bg-[#F4F6F9] rounded-xl border border-[#DDE3ED] p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start"
         >
              <div style={{
                width: 56,

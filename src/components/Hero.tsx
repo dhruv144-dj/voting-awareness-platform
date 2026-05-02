@@ -133,7 +133,7 @@ export default function Hero() {
               </div>
 
               {/* Stats Row */}
-              <div className="flex flex-row gap-8 items-center pt-8 border-t border-white/10 w-full max-w-[560px] flex-wrap justify-center lg:justify-start">
+              <div className="flex flex-wrap gap-6 items-center pt-8 border-t border-white/10 w-full max-w-[560px] justify-center lg:justify-start">
                 {[
                   { label: content.stat1, value: stat1Num },
                   { label: content.stat2, value: stat2Num },
@@ -153,7 +153,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column — 45% */}
           <div
             className="w-full lg:w-[45%] hidden md:flex"
             style={{ alignItems: "center", justifyContent: "center" }}
@@ -167,7 +166,6 @@ export default function Hero() {
               padding: 32,
               position: "relative",
             }}>
-              {/* Secure Badge */}
               <div style={{
                 display: "inline-flex",
                 alignItems: "center",

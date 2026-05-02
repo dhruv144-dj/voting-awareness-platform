@@ -51,7 +51,7 @@ export default function Home() {
         </div>
       )}
 
-      <main style={{ position: "relative", minHeight: "100vh", backgroundColor: "#FFFFFF" }}>
+      <main style={{ position: "relative", minHeight: "100vh", backgroundColor: "#FFFFFF", overflow: "hidden" }}>
         <Navbar />
 
         <div style={{ opacity: loaded ? 1 : 0 }}>

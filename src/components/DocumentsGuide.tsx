@@ -89,7 +89,7 @@ export default function DocumentsGuide() {
            </div>
 
            {/* Right: Document grid */}
-           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
+           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {items.map((item: any, idx: number) => {
                 const Icon = iconMap[item.name] || FileCheck;
                 return (

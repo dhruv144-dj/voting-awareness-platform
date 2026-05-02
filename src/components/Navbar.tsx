@@ -119,7 +119,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Nav Links */}
-          <div suppressHydrationWarning style={{ display: "flex", alignItems: "center", gap: 4, flex: 1, justifyContent: "center" }} className="hidden lg:flex">
+          <div suppressHydrationWarning className="hidden lg:flex items-center gap-4 flex-1 justify-center">
             {navItems.map((item, idx) => (
               <a
                 key={item.href}

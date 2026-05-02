@@ -46,7 +46,7 @@ export default function MythsFacts() {
           {items.map((item: any, idx: number) => (
             <div 
               key={idx} 
-              className={cn("relative h-[220px] cursor-pointer", !flippedCards.includes(idx) ? "myth-card-hover" : "")}
+              className={cn("relative min-h-[220px] h-auto cursor-pointer", !flippedCards.includes(idx) ? "myth-card-hover" : "")}
               style={{ perspective: 1000 }}
               onClick={() => toggleFlip(idx)}
               role="button"

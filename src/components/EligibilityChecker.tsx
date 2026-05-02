@@ -82,7 +82,7 @@ export default function EligibilityChecker() {
             backgroundColor: "#FFFFFF",
             borderRadius: 16,
             boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
-            padding: 40,
+            padding: "40px 24px",
             position: "relative",
             overflow: "hidden",
           }}>

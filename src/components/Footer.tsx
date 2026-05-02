@@ -113,17 +113,17 @@ export default function Footer() {
 
         {/* Developer Bar */}
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 20, marginTop: 32 }}>
-           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between", gap: 16, textAlign: "center" }} className="sm:flex-row sm:text-left">
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }} className="sm:flex-row">
+           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-12">
                  <span style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.3)" }}>Designed & Developed by</span>
                  <span style={{ fontSize: "0.875rem", fontWeight: 600, color: "#FFFFFF" }}>Dhruv Ribadiya</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                  <a href="https://github.com/dhruv144-dj" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.75rem", fontWeight: 600, color: "rgba(255,255,255,0.4)", textDecoration: "none", transition: "color 0.2s ease" }}>
-                    <Github style={{ width: 16, height: 16 }} /> GitHub
+                    <ExternalLink style={{ width: 14, height: 14 }} /> GitHub
                  </a>
                  <a href="https://www.linkedin.com/in/dhruv-ribadiya-0bb098285/" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.75rem", fontWeight: 600, color: "rgba(255,255,255,0.4)", textDecoration: "none", transition: "color 0.2s ease" }}>
-                    <Linkedin style={{ width: 16, height: 16 }} /> LinkedIn
+                    <ExternalLink style={{ width: 14, height: 14 }} /> LinkedIn
                  </a>
               </div>
            </div>
